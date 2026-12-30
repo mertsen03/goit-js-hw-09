@@ -1,0 +1,142 @@
+@import '@fontsource/montserrat/latin-400.css';
+@import '@fontsource/montserrat/latin-500.css';
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #2e2f42;
+  font:
+    16px/1.5 Montserrat,
+    sans-serif;
+  letter-spacing: 0.04em;
+}
+main {
+  padding: 20px 16px;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.back {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 16px max(0px, calc(50% - 564px));
+  font-weight: 500;
+}
+.back:hover,
+.back:focus-visible {
+  color: #4e75ff;
+}
+.gallery {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px 24px;
+  margin: 0 auto;
+  max-width: 1128px;
+  padding: 0;
+}
+.gallery-link {
+  display: block;
+  cursor: zoom-in;
+}
+.gallery-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 6 / 5;
+  object-fit: cover;
+  transition: transform 0.25s;
+}
+.gallery-link:hover .gallery-image,
+.gallery-link:focus-visible .gallery-image {
+  transform: scale(1.044);
+}
+.feedback-form {
+  width: 100%;
+  max-width: 408px;
+  border-radius: 8px;
+  background: #fff;
+  padding: 24px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.feedback-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.feedback-form input,
+.feedback-form textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  border: 1px solid #808080;
+  border-radius: 4px;
+  padding: 7px 16px;
+  height: 40px;
+}
+.feedback-form textarea {
+  height: 80px;
+  resize: none;
+}
+.feedback-form input:hover,
+.feedback-form textarea:hover {
+  border-color: #000;
+}
+.feedback-form input:focus,
+.feedback-form textarea:focus {
+  border-color: #2e2f42;
+  outline: 2px solid #4e75ff;
+  outline-offset: 2px;
+}
+.feedback-form button {
+  min-width: 95px;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: inherit;
+  color: white;
+  align-self: flex-start;
+  background: #4e75ff;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 16px;
+  margin-top: 8px;
+  cursor: pointer;
+}
+.feedback-form button:hover,
+.feedback-form button:focus-visible {
+  background: #6c8cff;
+}
+@media (max-width: 768px) {
+  .gallery {
+    gap: 24px 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+  .feedback-form {
+    padding: 24px 0;
+  }
+}
+@media (min-width: 1150px) {
+  main:has(.gallery) {
+    position: relative;
+    padding-block: 100px;
+  }
+  main:has(.gallery) .back {
+    position: absolute;
+    top: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-image {
+    transition: none;
+  }
+}
